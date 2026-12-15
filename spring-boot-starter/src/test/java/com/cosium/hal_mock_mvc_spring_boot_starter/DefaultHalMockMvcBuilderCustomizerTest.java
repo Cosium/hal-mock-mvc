@@ -25,10 +25,9 @@ class DefaultHalMockMvcBuilderCustomizerTest {
   void test1() {
     contextRunner
         .withUserConfiguration(MockMvcConfiguration.class)
-        .run(
-            context ->
-                assertThat(context.getBean(HalMockMvc.class).baseUri())
-                    .isEqualTo(HalMockMvc.DEFAULT_BASE_URI));
+        .run(context ->
+            assertThat(context.getBean(HalMockMvc.class).baseUri())
+                .isEqualTo(HalMockMvc.DEFAULT_BASE_URI));
   }
 
   @Test

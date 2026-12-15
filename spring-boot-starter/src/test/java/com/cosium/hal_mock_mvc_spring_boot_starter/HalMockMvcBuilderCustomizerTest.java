@@ -26,10 +26,9 @@ class HalMockMvcBuilderCustomizerTest {
   void test1() {
     contextRunner
         .withUserConfiguration(MockMvcConfiguration.class)
-        .run(
-            context ->
-                assertThat(context.getBean(HalMockMvcBuilders.class).create().build().baseUri())
-                    .isEqualTo(HalMockMvc.DEFAULT_BASE_URI));
+        .run(context ->
+            assertThat(context.getBean(HalMockMvcBuilders.class).create().build().baseUri())
+                .isEqualTo(HalMockMvc.DEFAULT_BASE_URI));
   }
 
   @Test
@@ -37,10 +36,9 @@ class HalMockMvcBuilderCustomizerTest {
   void test2() {
     contextRunner
         .withUserConfiguration(MockMvcConfiguration.class, CustomizerConfiguration.class)
-        .run(
-            context ->
-                assertThat(context.getBean(HalMockMvcBuilders.class).create().build().baseUri())
-                    .isEqualTo("/foo"));
+        .run(context ->
+            assertThat(context.getBean(HalMockMvcBuilders.class).create().build().baseUri())
+                .isEqualTo("/foo"));
   }
 
   @Test

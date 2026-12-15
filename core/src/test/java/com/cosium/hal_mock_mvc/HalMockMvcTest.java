@@ -123,11 +123,10 @@ class HalMockMvcTest {
   void test6() throws Exception {
     HalMockMvc.builder(mockMvc)
         .baseUri(linkTo(methodOn(MyController.class).getYoHeaderValue(null)).toUri())
-        .addRequestPostProcessor(
-            request -> {
-              request.addHeader("yo", "man");
-              return request;
-            })
+        .addRequestPostProcessor(request -> {
+          request.addHeader("yo", "man");
+          return request;
+        })
         .build()
         .follow()
         .get()
@@ -140,11 +139,10 @@ class HalMockMvcTest {
   void test7() throws Exception {
     HalMockMvc.builder(mockMvc)
         .baseUri(linkTo(methodOn(MyController.class).get(null)).toUri())
-        .addRelationsRequestPostProcessor(
-            (request, desiredRelations) -> {
-              request.addHeader("Desired-Relations", desiredRelations);
-              return request;
-            })
+        .addRelationsRequestPostProcessor((request, desiredRelations) -> {
+          request.addHeader("Desired-Relations", desiredRelations);
+          return request;
+        })
         .build()
         .follow("collection")
         .get()

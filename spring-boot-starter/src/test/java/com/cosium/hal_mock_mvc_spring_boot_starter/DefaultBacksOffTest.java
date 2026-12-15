@@ -26,13 +26,12 @@ class DefaultBacksOffTest {
   void test1() {
     contextRunner
         .withUserConfiguration(UserConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(HalMockMvcBuilders.class);
-              assertThat(context)
-                  .getBean("myBuilders")
-                  .isSameAs(context.getBean(HalMockMvcBuilders.class));
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(HalMockMvcBuilders.class);
+          assertThat(context)
+              .getBean("myBuilders")
+              .isSameAs(context.getBean(HalMockMvcBuilders.class));
+        });
   }
 
   @Test
@@ -40,13 +39,12 @@ class DefaultBacksOffTest {
   void test2() {
     contextRunner
         .withUserConfiguration(UserConfiguration.class)
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(HalMockMvc.class);
-              assertThat(context)
-                  .getBean("myDefaultHalMockMvc")
-                  .isSameAs(context.getBean(HalMockMvc.class));
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(HalMockMvc.class);
+          assertThat(context)
+              .getBean("myDefaultHalMockMvc")
+              .isSameAs(context.getBean(HalMockMvc.class));
+        });
   }
 
   static class UserConfiguration {
