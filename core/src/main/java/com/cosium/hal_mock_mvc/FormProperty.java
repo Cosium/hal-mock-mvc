@@ -46,24 +46,22 @@ record FormProperty<T>(Class<T> valueType, String name, List<T> values, boolean 
     if (Integer.class.equals(valueType)) {
       return values.stream()
           .map(Integer.class::cast)
-          .map(
-              integer -> {
-                if (integer == null) {
-                  return null;
-                }
-                return integer.doubleValue();
-              })
+          .map(integer -> {
+            if (integer == null) {
+              return null;
+            }
+            return integer.doubleValue();
+          })
           .toList();
     } else if (Long.class.equals(valueType)) {
       return values.stream()
           .map(Long.class::cast)
-          .map(
-              aLong -> {
-                if (aLong == null) {
-                  return null;
-                }
-                return aLong.doubleValue();
-              })
+          .map(aLong -> {
+            if (aLong == null) {
+              return null;
+            }
+            return aLong.doubleValue();
+          })
           .toList();
     } else if (Double.class.equals(valueType)) {
       return values.stream().map(Double.class::cast).toList();

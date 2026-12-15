@@ -144,32 +144,29 @@ public class Form {
 
     List<TemplateProperty> templateProperties =
         template.representation().propertyByName().values().stream()
-            .map(
-                propertyRepresentation ->
-                    new TemplateProperty(requestExecutor, objectMapper, propertyRepresentation))
+            .map(propertyRepresentation ->
+                new TemplateProperty(requestExecutor, objectMapper, propertyRepresentation))
             .toList();
 
     Map<String, Object> payload = new HashMap<>();
 
-    templateProperties.forEach(
-        property -> {
-          Object defaultValue = property.defaultValue().orElse(null);
-          if (defaultValue == null) {
-            return;
-          }
-          payload.put(property.name(), defaultValue);
-        });
+    templateProperties.forEach(property -> {
+      Object defaultValue = property.defaultValue().orElse(null);
+      if (defaultValue == null) {
+        return;
+      }
+      payload.put(property.name(), defaultValue);
+    });
 
     List<String> expectedBadRequestReasons = new ArrayList<>();
 
     propertyByName
         .values()
-        .forEach(
-            formProperty ->
-                formProperty
-                    .populateRequestPayload(payload)
-                    .serverSideVerifiableErrorMessage()
-                    .ifPresent(expectedBadRequestReasons::add));
+        .forEach(formProperty ->
+            formProperty
+                .populateRequestPayload(payload)
+                .serverSideVerifiableErrorMessage()
+                .ifPresent(expectedBadRequestReasons::add));
 
     templateProperties.stream()
         .filter(TemplateProperty::isRequired)

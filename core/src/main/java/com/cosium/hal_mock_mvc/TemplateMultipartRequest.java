@@ -20,11 +20,10 @@ public class TemplateMultipartRequest implements SubmittableTemplate {
   TemplateMultipartRequest(RequestExecutor requestExecutor, String httpMethod, URI uri) {
     this.requestExecutor = requireNonNull(requestExecutor);
     requestBuilder = MockMvcRequestBuilders.multipart(uri);
-    requestBuilder.with(
-        request -> {
-          request.setMethod(httpMethod);
-          return request;
-        });
+    requestBuilder.with(request -> {
+      request.setMethod(httpMethod);
+      return request;
+    });
   }
 
   public TemplateMultipartRequest file(String name, byte[] content) {

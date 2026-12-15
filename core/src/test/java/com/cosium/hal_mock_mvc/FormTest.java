@@ -1832,10 +1832,9 @@ class FormTest {
             .byKey("default")
             .createForm();
 
-    assertThatCode(
-            () ->
-                form.withString(
-                    "foo", "foo", PropertyValidationOption.Immediate.DO_NOT_FAIL_IF_NOT_DECLARED))
+    assertThatCode(() ->
+            form.withString(
+                "foo", "foo", PropertyValidationOption.Immediate.DO_NOT_FAIL_IF_NOT_DECLARED))
         .doesNotThrowAnyException();
   }
 
@@ -1874,12 +1873,9 @@ class FormTest {
             .templates()
             .byKey("default")
             .createForm();
-    assertThatCode(
-            () ->
-                form.withString(
-                    "foo",
-                    "foo",
-                    PropertyValidationOption.Immediate.DO_NOT_FAIL_IF_DECLARED_READ_ONLY))
+    assertThatCode(() ->
+            form.withString(
+                "foo", "foo", PropertyValidationOption.Immediate.DO_NOT_FAIL_IF_DECLARED_READ_ONLY))
         .doesNotThrowAnyException();
   }
 

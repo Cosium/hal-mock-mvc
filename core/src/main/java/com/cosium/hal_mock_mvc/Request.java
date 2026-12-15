@@ -64,11 +64,10 @@ public class Request {
   }
 
   private ResultActions perform(String httpMethod) throws Exception {
-    requestBuilder.with(
-        request -> {
-          request.setMethod(httpMethod.toUpperCase());
-          return request;
-        });
+    requestBuilder.with(request -> {
+      request.setMethod(httpMethod.toUpperCase());
+      return request;
+    });
     return requestExecutor.execute(requestBuilder);
   }
 }
